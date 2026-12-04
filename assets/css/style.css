@@ -212,7 +212,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   font-size: .84rem; font-weight: 700; color: var(--ink-soft); cursor: pointer; text-align: center; transition: .15s;
 }
 .slot:hover { border-color: var(--teal); color: var(--teal-dark); }
-.slot.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+.slot.sel, .slot:has(input:checked) { background: var(--teal); border-color: var(--teal); color: #fff; }
+.slot input { position: absolute; opacity: 0; pointer-events: none; }
 .slots-empty { font-size: .88rem; color: var(--muted); background: var(--mint); border: 1px dashed var(--line); padding: .9rem; border-radius: 10px; }
 
 .form-foot { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .4rem; }
