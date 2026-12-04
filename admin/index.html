@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم العيادة | سمايل كير</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e7c78'/><path d='M50 18c-9 0-13 5-20 5S16 18 16 33c0 12 6 18 7 30 1 12 3 21 7 21s5-12 8-12 4 12 8 12 6-9 7-21c1-12 7-18 7-30C60 23 56 18 50 18z' fill='white'/></svg>">
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.3 0-3.4 1.2-5.2 1.2S3.2 2 3.2 6c0 3.2 1.5 4.8 1.8 8 .3 3.3.8 6 2 6s1.3-3.4 2-3.4S10.6 20 11.8 20s1.5-2.7 1.8-6c.3-3.2 1.8-4.8 1.8-8 0-4-1.8-4-3.6-4S14.3 2 12 2z"/></svg>
+      </span>
+      <span>
+        <strong data-clinic="clinicName">عيادة سمايل كير</strong>
+        <small>لوحة تحكم العيادة</small>
+      </span>
+    </div>
+
+    <h1>تسجيل الدخول</h1>
+    <p>الدخول للطبيب أو المسؤول عن العيادة فقط.</p>
+
+    <div class="login-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginUser">اسم المستخدم</label>
+        <input class="input" id="loginUser" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">كلمة المرور</label>
+        <input class="input" id="loginPass" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+    </form>
+
+    <div class="login-hint">
+      بيانات الدخول للتجربة: <b>admin</b> / <b>admin123</b><br>
+      تقدر تغيّرها من إعدادات العيادة بعد الدخول.
+    </div>
+    <a class="login-back" href="../index.html">← رجوع لموقع العيادة</a>
+  </div>
+</div>
+
+<!-- التطبيق -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.3 0-3.4 1.2-5.2 1.2S3.2 2 3.2 6c0 3.2 1.5 4.8 1.8 8 .3 3.3.8 6 2 6s1.3-3.4 2-3.4S10.6 20 11.8 20s1.5-2.7 1.8-6c.3-3.2 1.8-4.8 1.8-8 0-4-1.8-4-3.6-4S14.3 2 12 2z"/></svg>
+      </span>
+      <span>
+        <strong data-clinic="clinicName">عيادة سمايل كير</strong>
+        <small>لوحة التحكم</small>
+      </span>
+    </div>
+
+    <nav class="side-nav" id="sideNav">
+      <button data-view="dashboard" class="active"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span> لوحة التحكم</button>
+      <button data-view="appointments"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span> المواعيد</button>
+      <button data-view="services"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.2 1-4.8 1S4 3 4 6.6c0 3 1.4 4.5 1.7 7.4.3 3 .7 5.5 1.8 5.5s1.2-3.2 1.8-3.2 1 3.2 2 3.2 1.4-2.5 1.7-5.5c.3-2.9 1.7-4.4 1.7-7.4C15.6 3 14 3 12 3z"/></svg></span> الخدمات والأسعار</button>
+      <button data-view="hours"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span> ساعات العمل</button>
+      <button data-view="settings"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.2a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9.2a1.7 1.7 0 0 0 1.6 1h.2a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></svg></span> إعدادات العيادة</button>
+    </nav>
+
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" rel="noopener">↗ عرض الموقع</a>
+      <button id="logoutBtn">→ تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="viewTitle">لوحة التحكم</h1>
+        <div class="sub" id="todayLabel"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="quickAddBtn">+ حجز موعد يدوي</button>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section class="view show" id="view-dashboard">
+      <div class="stats" id="statsBox"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>مواعيد النهاردة</h2>
+            <button class="btn btn-ghost btn-sm" data-goto="appointments">كل المواعيد</button>
+          </div>
+          <div class="panel-body tight" id="todayList"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>حجوزات آخر ٧ أيام</h2></div>
+          <div class="panel-body">
+            <div class="chart" id="weekChart"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>محتاجة تأكيد</h2>
+          <span class="hint" id="pendingCount"></span>
+        </div>
+        <div class="panel-body tight" id="pendingList"></div>
+      </div>
+    </section>
+
+    <!-- Appointments -->
+    <section class="view" id="view-appointments">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>كل المواعيد</h2>
+          <div class="filters">
+            <div class="seg" id="dateSeg">
+              <button data-range="today" class="active">النهاردة</button>
+              <button data-range="tomorrow">بكرة</button>
+              <button data-range="week">٧ أيام</button>
+              <button data-range="all">الكل</button>
+            </div>
+            <div class="field">
+              <select class="select" id="statusFilter">
+                <option value="">كل الحالات</option>
+                <option value="pending">قيد التأكيد</option>
+                <option value="confirmed">مؤكد</option>
+                <option value="done">تم</option>
+                <option value="cancelled">ملغي</option>
+                <option value="noshow">لم يحضر</option>
+              </select>
+            </div>
+            <div class="field">
+              <input class="input" id="searchInput" type="search" placeholder="ابحث بالاسم أو الرقم أو الكود">
+            </div>
+          </div>
+        </div>
+        <div class="panel-body tight">
+          <div class="table-wrap" id="appointmentsTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="view" id="view-services">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>الخدمات والأسعار</h2>
+          <button class="btn btn-primary btn-sm" id="addServiceBtn">+ خدمة جديدة</button>
+        </div>
+        <div class="panel-body tight">
+          <div class="table-wrap" id="servicesTable"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>ملاحظة</h2></div>
+        <div class="panel-body">
+          <p class="hint">
+            أي خدمة تضيفها أو تعدلها بتظهر فورًا في صفحة الحجز على موقع العيادة. الخدمة المخفية مش بتظهر للمرضى
+            لكن مواعيدها القديمة بتفضل موجودة في السجل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours -->
+    <section class="view" id="view-hours">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>ساعات العمل الأسبوعية</h2>
+          <div class="field" style="margin:0;display:flex;align-items:center;gap:.5rem;">
+            <label for="slotMinutes" style="margin:0;font-size:.82rem;">مدة الموعد</label>
+            <select class="select" id="slotMinutes" style="width:auto;padding:.45rem .7rem;">
+              <option value="15">١٥ دقيقة</option>
+              <option value="30">٣٠ دقيقة</option>
+              <option value="45">٤٥ دقيقة</option>
+              <option value="60">ساعة</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body" id="hoursBox"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>أيام إجازة / إغلاق</h2></div>
+        <div class="panel-body">
+          <p class="hint" style="margin-bottom:.8rem;">أي يوم تضيفه هنا بيتقفل في الحجز الأونلاين تلقائيًا.</p>
+          <div class="filters">
+            <div class="field">
+              <input class="input" type="date" id="closedDateInput">
+            </div>
+            <button class="btn btn-ghost btn-sm" id="addClosedBtn">أضف يوم إغلاق</button>
+          </div>
+          <div class="chips" id="closedChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings">
+      <div class="panel">
+        <div class="panel-head"><h2>بيانات العيادة</h2></div>
+        <div class="panel-body">
+          <form id="settingsForm" class="form-grid">
+            <div class="field">
+              <label for="setClinicName">اسم العيادة</label>
+              <input class="input" id="setClinicName" name="clinicName">
+            </div>
+            <div class="field">
+              <label for="setTagline">الجملة التعريفية</label>
+              <input class="input" id="setTagline" name="tagline">
+            </div>
+            <div class="field">
+              <label for="setDoctorName">اسم الطبيب</label>
+              <input class="input" id="setDoctorName" name="doctorName">
+            </div>
+            <div class="field">
+              <label for="setDoctorTitle">التخصص</label>
+              <input class="input" id="setDoctorTitle" name="doctorTitle">
+            </div>
+            <div class="field">
+              <label for="setPhone">رقم التليفون</label>
+              <input class="input" id="setPhone" name="phone" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="setWhatsapp">رقم واتساب <span class="hint">(بصيغة دولية)</span></label>
+              <input class="input" id="setWhatsapp" name="whatsapp" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="setEmail">الإيميل</label>
+              <input class="input" id="setEmail" name="email" type="email">
+            </div>
+            <div class="field">
+              <label for="setAddress">العنوان</label>
+              <input class="input" id="setAddress" name="address">
+            </div>
+            <div class="full" style="display:flex;gap:.6rem;justify-content:flex-start;">
+              <button class="btn btn-primary" type="submit">حفظ البيانات</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>بيانات الدخول</h2></div>
+        <div class="panel-body">
+          <form id="credsForm" class="form-grid">
+            <div class="field">
+              <label for="setAdminUser">اسم المستخدم</label>
+              <input class="input" id="setAdminUser" name="adminUser" autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="setAdminPass">كلمة مرور جديدة <span class="hint">(اتركها فاضية لو مش عايز تغيرها)</span></label>
+              <input class="input" id="setAdminPass" name="adminPass" type="password" autocomplete="new-password">
+            </div>
+            <div class="full" style="display:flex;gap:.6rem;justify-content:flex-start;">
+              <button class="btn btn-primary" type="submit">حفظ بيانات الدخول</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>بيانات التجربة</h2></div>
+        <div class="panel-body">
+          <p class="hint" style="margin-bottom:.8rem;">
+            النسخة دي تجريبية وبتخزن البيانات في المتصفح نفسه. تقدر ترجعها لبيانات البداية في أي وقت.
+          </p>
+          <button class="btn btn-danger btn-sm" id="resetBtn">إرجاع البيانات التجريبية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">عنوان</h3>
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
