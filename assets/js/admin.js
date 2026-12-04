@@ -123,7 +123,7 @@
       ? '<div class="table-wrap"><table class="data"><thead><tr><th>الوقت</th><th>المريض</th><th>الخدمة</th><th>الحالة</th><th></th></tr></thead><tbody>' +
         todayList.map(function (a) {
           return '<tr>' +
-            '<td><strong>' + esc(DB.fmtTime(a.time)) + '</strong></td>' +
+            '<td class="nowrap"><strong>' + esc(DB.fmtTime(a.time)) + '</strong></td>' +
             '<td><div class="cell-name">' + esc(a.name) + '</div><div class="cell-sub" dir="ltr">' + esc(a.phone) + '</div></td>' +
             '<td>' + esc(serviceName(a.serviceId)) + '</td>' +
             '<td>' + statusBadge(a.status) + '</td>' +
@@ -155,7 +155,7 @@
             '<td dir="ltr">' + esc(a.code) + '</td>' +
             '<td><div class="cell-name">' + esc(a.name) + '</div><div class="cell-sub" dir="ltr">' + esc(a.phone) + '</div></td>' +
             '<td>' + esc(serviceName(a.serviceId)) + '</td>' +
-            '<td>' + esc(DB.fmtDateShort(a.date)) + ' — ' + esc(DB.fmtTime(a.time)) + '</td>' +
+            '<td class="nowrap">' + esc(DB.fmtDateShort(a.date)) + ' — ' + esc(DB.fmtTime(a.time)) + '</td>' +
             '<td><div class="actions"><button class="icon-btn" data-act="confirm" data-id="' + esc(a.id) + '">تأكيد</button>' +
             '<button class="icon-btn del" data-act="cancel" data-id="' + esc(a.id) + '">إلغاء</button></div></td>' +
           '</tr>';
@@ -204,7 +204,7 @@
           '<td><div class="cell-name">' + esc(a.name) + '</div><div class="cell-sub" dir="ltr">' + esc(a.phone) + '</div></td>' +
           '<td>' + esc(serviceName(a.serviceId)) + '</td>' +
           '<td>' + esc(DB.fmtDateShort(a.date)) + '</td>' +
-          '<td>' + esc(DB.fmtTime(a.time)) + '</td>' +
+          '<td class="nowrap">' + esc(DB.fmtTime(a.time)) + '</td>' +
           '<td>' + statusBadge(a.status) + '</td>' +
           '<td><div class="actions">' +
             (a.status === 'pending' ? '<button class="icon-btn" data-act="confirm" data-id="' + esc(a.id) + '">تأكيد</button>' : '') +
