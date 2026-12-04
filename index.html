@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة سمايل كير | حجز موعد أونلاين</title>
+<meta name="description" content="عيادة سمايل كير لطب وتجميل الأسنان. احجز موعدك أونلاين في دقيقة: اختار الخدمة والوقت المناسب، وهنأكدلك الموعد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e7c78'/><path d='M50 18c-9 0-13 5-20 5S16 18 16 33c0 12 6 18 7 30 1 12 3 21 7 21s5-12 8-12 4 12 8 12 6-9 7-21c1-12 7-18 7-30C60 23 56 18 50 18z' fill='white'/></svg>">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.3 0-3.4 1.2-5.2 1.2S3.2 2 3.2 6c0 3.2 1.5 4.8 1.8 8 .3 3.3.8 6 2 6s1.3-3.4 2-3.4S10.6 20 11.8 20s1.5-2.7 1.8-6c.3-3.2 1.8-4.8 1.8-8 0-4-1.8-4-3.6-4S14.3 2 12 2z"/></svg>
+      </span>
+      <span>
+        <span data-clinic="clinicName">عيادة سمايل كير</span>
+        <small data-clinic="tagline">أسنان صحية وابتسامة تفرق</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#top">الرئيسية</a>
+      <a href="#services">الخدمات</a>
+      <a href="#about">عن العيادة</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#booking">احجز</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:01000000000" data-clinic="phone" data-href="tel">0100 000 0000</a>
+      <a class="btn btn-primary btn-sm" href="#booking">احجز موعد</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> حجز أونلاين متاح ٢٤ ساعة</span>
+        <h1>ابتسامتك تبدأ بـ<em>موعد واحد صح</em></h1>
+        <p class="hero-lead">
+          عيادة <span data-clinic="clinicName">سمايل كير</span> لطب وتجميل الأسنان. اختار الخدمة والوقت اللي يناسبك،
+          واكتب اسمك ورقمك، وإحنا نأكدلك الموعد ونستقبلك في الميعاد بالظبط.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">احجز موعدك الآن</a>
+          <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong data-stat="patients">٠</strong><span>مريض اتطمن عندنا</span></div>
+          <div class="fact"><strong>٤.٩</strong><span>تقييم المرضى</span></div>
+          <div class="fact"><strong>١٠+</strong><span>سنين خبرة</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-card">
+          <div class="art-scene">
+            <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle cx="100" cy="100" r="86" fill="#ffffff" opacity=".55"/>
+              <circle cx="100" cy="100" r="66" fill="#ffffff" opacity=".7"/>
+              <path d="M100 48c-13 0-19 7-29 7S68 48 68 69c0 17 8 26 10 43 2 17 4 30 10 30s7-17 12-17 6 17 12 17 8-13 10-30c2-17 10-26 10-43 0-21-8-14-18-14s-16-7-14-7z" fill="#0e7c78"/>
+              <path d="M84 78c4-6 10-9 16-9" stroke="#9fded8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="146" cy="60" r="7" fill="#f0a83c" opacity=".85"/>
+              <circle cx="56" cy="132" r="5" fill="#9fded8"/>
+              <path d="M40 62l6 6M46 62l-6 6" stroke="#0e7c78" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            </svg>
+            <div class="float-card fc-1">
+              <span class="ico">✓</span>
+              <span>تأكيد فوري<small>بعد الحجز مباشرة</small></span>
+            </div>
+            <div class="float-card fc-2" id="nextSlotCard">
+              <span class="ico">🕑</span>
+              <span>أقرب موعد متاح<small id="nextSlotText">جاري التحميل…</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">خدماتنا</span>
+        <h2>كل اللي أسنانك محتاجاه في مكان واحد</h2>
+        <p>من الفحص الدوري للتركيبات والزراعة، بخطة علاج واضحة وسعر معروف قبل ما تبدأ.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section alt" id="about">
+    <div class="container about-grid">
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4.5 20c1.3-3.4 4.2-5 7.5-5s6.2 1.6 7.5 5"/>
+            <path d="M17.5 5.5c1 .6 1.6 1.6 1.6 2.7" opacity=".5"/>
+          </svg>
+        </div>
+        <h3 data-clinic="doctorName">د. أحمد سامي</h3>
+        <p class="doctor-role" data-clinic="doctorTitle">أخصائي طب وتجميل الأسنان</p>
+        <div class="doctor-tags">
+          <span class="tag">علاج جذور</span>
+          <span class="tag">تجميل أسنان</span>
+          <span class="tag">زراعة</span>
+          <span class="tag">تقويم</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="kicker" style="color:var(--teal);font-weight:800;font-size:.85rem;">عن العيادة</span>
+        <h2>راحة المريض أولوية، والنتيجة بتبان</h2>
+        <p>
+          في <span data-clinic="clinicName">سمايل كير</span> بنشتغل على إن المريض يفهم حالته ويعرف خطته وسعرها قبل ما يبدأ.
+          كل الأدوات معقمة، وكل جلسة بتبدأ بشرح واضح للي هيحصل.
+        </p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> تعقيم كامل للأدوات قبل كل مريض، وبأدوات تستخدم مرة واحدة.</li>
+          <li><span class="check">✓</span> خطة علاج مكتوبة وسعر معروف قبل بداية أي جلسة.</li>
+          <li><span class="check">✓</span> حجز أونلاين بدون انتظار على التليفون، وتأكيد على الواتساب.</li>
+          <li><span class="check">✓</span> متابعة بعد الجلسة وتعليمات واضحة للعناية.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours -->
+  <section class="section" id="hours">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">مواعيد العمل</span>
+        <h2>بنستقبلك ٦ أيام في الأسبوع</h2>
+        <p>اختار اليوم اللي يناسبك، والحجز الأونلاين بيقفل تلقائيًا المواعيد المحجوزة.</p>
+      </div>
+      <div class="hours-wrap">
+        <table class="hours-table">
+          <thead><tr><th>اليوم</th><th>من</th><th>إلى</th></tr></thead>
+          <tbody id="hoursBody"></tbody>
+        </table>
+        <div class="note-card">
+          <h3>قبل ما تيجي</h3>
+          <ul>
+            <li>احجز أونلاين أو كلمنا على <a href="tel:01000000000" data-clinic="phone" data-href="tel" style="color:var(--teal-dark);font-weight:700;">0100 000 0000</a>.</li>
+            <li>وصل قبل الموعد بـ ١٠ دقايق، ومعاك أي أشعة أو تحاليل قديمة.</li>
+            <li>لو محتاج تلغي أو تأجل، بلغنا قبل الموعد بـ ٢٤ ساعة على الأقل.</li>
+            <li>الحالات الطارئة بنستقبلها في نفس اليوم حسب توفر الطبيب.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section booking" id="booking">
+    <div class="container">
+      <div class="booking-shell">
+        <aside class="booking-aside">
+          <h2>احجز في أقل من دقيقة</h2>
+          <p>مش محتاج حساب ولا تسجيل. اسمك ورقمك وكفاية.</p>
+          <ol class="booking-steps">
+            <li><span class="num">١</span><span>اختار الخدمة اللي محتاجها.</span></li>
+            <li><span class="num">٢</span><span>اختار اليوم والوقت المتاح.</span></li>
+            <li><span class="num">٣</span><span>اكتب اسمك ورقم تليفونك.</span></li>
+            <li><span class="num">٤</span><span>استلم كود الحجز والتأكيد.</span></li>
+          </ol>
+          <div class="aside-foot">
+            محتاج مساعدة؟ كلمنا على<br>
+            <a href="tel:01000000000" data-clinic="phone" data-href="tel">0100 000 0000</a>
+          </div>
+        </aside>
+
+        <div class="booking-body">
+          <div class="alert alert-err" id="bookAlert"></div>
+
+          <form id="bookingForm" novalidate>
+            <div class="field">
+              <label for="serviceSelect">الخدمة</label>
+              <select class="select" id="serviceSelect" name="serviceId" required></select>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="dateInput">اليوم</label>
+                <input class="input" type="date" id="dateInput" name="date" required>
+              </div>
+              <div class="field">
+                <label>الوقت المتاح <span class="hint" id="slotHint"></span></label>
+                <div class="slots" id="slotsBox"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="nameInput">الاسم بالكامل</label>
+                <input class="input" type="text" id="nameInput" name="name" placeholder="مثال: أحمد محمد علي" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phoneInput">رقم الموبايل</label>
+                <input class="input" type="tel" id="phoneInput" name="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notesInput">ملاحظات <span class="hint">(اختياري)</span></label>
+              <textarea class="textarea" id="notesInput" name="notes" placeholder="لو فيه وجع أو حساسية أو أي حاجة تحب الدكتور يعرفها"></textarea>
+            </div>
+
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit" id="bookBtn">تأكيد الحجز</button>
+              <p class="form-note">بالضغط على تأكيد الحجز أنت موافق على إني أتواصل معاك على الرقم ده لتأكيد الموعد.</p>
+            </div>
+          </form>
+
+          <div class="success-panel" id="successPanel">
+            <div class="success-ico">✓</div>
+            <h3>تم حجز الموعد بنجاح</h3>
+            <p>احتفظ بكود الحجز ده، وهنكلمك على رقمك لتأكيد الموعد.</p>
+            <div class="code-chip" id="successCode">SC-0000</div>
+            <div class="summary-box" id="successSummary"></div>
+            <button class="btn btn-ghost" type="button" id="newBookingBtn">حجز موعد تاني</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lookup -->
+      <div class="lookup">
+        <div class="lookup-head">
+          <h3>عندك موعد وعايز تتأكد منه؟</h3>
+          <span class="hint" style="color:var(--muted);font-size:.82rem;">اكتب رقمك اللي حجزت بيه</span>
+        </div>
+        <form class="lookup-form" id="lookupForm">
+          <input class="input" type="tel" id="lookupPhone" placeholder="01xxxxxxxxx" inputmode="tel">
+          <button class="btn btn-primary btn-sm" type="submit">اعرض مواعيدي</button>
+        </form>
+        <div class="lookup-results" id="lookupResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section alt" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">تواصل معنا</span>
+        <h2>إحنا قريبين منك</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>العنوان</h3>
+          <p data-clinic="address">١٢ شارع ٩، المعادي، القاهرة</p>
+        </div>
+        <div class="contact-card">
+          <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></div>
+          <h3>التليفون</h3>
+          <p><a href="tel:01000000000" data-clinic="phone" data-href="tel">0100 000 0000</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <h3>الإيميل</h3>
+          <p><a href="mailto:info@smilecare.clinic" data-clinic="email" data-href="mailto">info@smilecare.clinic</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+          <h3>مواعيد العمل</h3>
+          <p id="todayHours">جاري التحميل…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:.8rem;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.3 0-3.4 1.2-5.2 1.2S3.2 2 3.2 6c0 3.2 1.5 4.8 1.8 8 .3 3.3.8 6 2 6s1.3-3.4 2-3.4S10.6 20 11.8 20s1.5-2.7 1.8-6c.3-3.2 1.8-4.8 1.8-8 0-4-1.8-4-3.6-4S14.3 2 12 2z"/></svg>
+          </span>
+          <span><span data-clinic="clinicName">عيادة سمايل كير</span><small data-clinic="tagline">أسنان صحية وابتسامة تفرق</small></span>
+        </a>
+        <p style="color:rgba(255,255,255,.62);font-size:.9rem;max-width:22rem;">
+          عيادة متخصصة في طب وتجميل الأسنان، بحجز أونلاين وتأكيد فوري.
+        </p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul class="footer-list">
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#about">عن العيادة</a></li>
+          <li><a href="#hours">مواعيد العمل</a></li>
+          <li><a href="#booking">حجز موعد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul class="footer-list">
+          <li><a href="tel:01000000000" data-clinic="phone" data-href="tel">0100 000 0000</a></li>
+          <li><a href="mailto:info@smilecare.clinic" data-clinic="email" data-href="mailto">info@smilecare.clinic</a></li>
+          <li data-clinic="address">١٢ شارع ٩، المعادي، القاهرة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> <span data-clinic="clinicName">عيادة سمايل كير</span> — كل الحقوق محفوظة.</span>
+      <a href="admin/">لوحة تحكم العيادة</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
