@@ -3,7 +3,7 @@ require_once __DIR__ . '/functions.php';
 
 function site_header($title = null)
 {
-    $clinic = setting('clinic_name', 'عيادة سمايل كير');
+    $clinic = setting('clinic_name', 'مثال للأسنان');
     $tagline = setting('tagline', 'أسنان صحية وابتسامة تفرق');
     $phone = setting('phone', '0100 000 0000');
     $title = $title ?: ($clinic . ' | حجز موعد أونلاين');
@@ -50,7 +50,7 @@ function site_header($title = null)
 
 function site_footer()
 {
-    $clinic = setting('clinic_name', 'عيادة سمايل كير');
+    $clinic = setting('clinic_name', 'مثال للأسنان');
     $phone = setting('phone', '0100 000 0000');
     $email = setting('email', 'info@smilecare.clinic');
     $address = setting('address', '١٢ شارع ٩، المعادي، القاهرة');
