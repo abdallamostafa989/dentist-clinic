@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$clinic = setting('clinic_name', 'عيادة سمايل كير');
+$clinic = setting('clinic_name', 'مثال للأسنان');
 ?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
