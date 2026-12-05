@@ -5,7 +5,7 @@ require_admin();
 
 function admin_header($title, $active)
 {
-    $clinic = setting('clinic_name', 'عيادة سمايل كير');
+    $clinic = setting('clinic_name', 'مثال للأسنان');
     $items = [
         'dashboard'    => ['index.php', 'لوحة التحكم', '▦'],
         'appointments' => ['appointments.php', 'المواعيد', '🗓'],
