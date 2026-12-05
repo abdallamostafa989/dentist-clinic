@@ -328,3 +328,33 @@ function require_admin()
         redirect('login.php');
     }
 }
+
+/* ---------- واتساب ---------- */
+function wa_number($phone)
+{
+    $d = preg_replace('/\D+/', '', (string) $phone);
+    if ($d === '') {
+        return '';
+    }
+    if (strpos($d, '00') === 0) {
+        $d = substr($d, 2);
+    }
+    if ($d[0] === '0') {
+        $d = '20' . substr($d, 1);
+    }
+    return $d;
+}
+
+function wa_appointment_link(array $a)
+{
+    $num = wa_number($a['phone'] ?? '');
+    if ($num === '') {
+        return '';
+    }
+    $clinic = setting('clinic_name', 'العيادة');
+    $msg = 'مرحباً ' . ($a['name'] ?? '') . '،' . "\n"
+        . 'موعدك في ' . $clinic . ' يوم ' . fmt_date($a['appt_date'] ?? '') . ' الساعة ' . fmt_time($a['appt_time'] ?? '') . '.' . "\n"
+        . 'كود الحجز: ' . ($a['code'] ?? '') . "\n"
+        . 'لو محتاج تغيّر الموعد أو تأكده، ابعتلنا هنا.';
+    return 'https://wa.me/' . $num . '?text=' . rawurlencode($msg);
+}
