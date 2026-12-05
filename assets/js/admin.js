@@ -100,6 +100,32 @@
     return '<div class="empty"><span class="big">🗓</span>' + esc(text) + '</div>';
   }
 
+  /* ---------- واتساب ---------- */
+  function waNumber(phone) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.charAt(0) === '0') d = '20' + d.slice(1);
+    return d;
+  }
+
+  function waLink(a) {
+    var n = waNumber(a.phone);
+    if (!n) return '';
+    var s = DB.settings();
+    var msg = 'مرحباً ' + a.name + '،\n' +
+      'موعدك في ' + s.clinicName + ' يوم ' + DB.fmtDate(a.date) + ' الساعة ' + DB.fmtTime(a.time) + '.\n' +
+      'كود الحجز: ' + a.code + '\n' +
+      'لو محتاج تغيّر الموعد أو تأكده، ابعتلنا هنا.';
+    return 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
+  }
+
+  function waButton(a) {
+    var href = waLink(a);
+    if (!href) return '';
+    return '<a class="icon-btn wa" href="' + href + '" target="_blank" rel="noopener">واتساب</a>';
+  }
+
   /* ---------- dashboard ---------- */
   function renderDashboard() {
     var s = DB.stats();
@@ -215,6 +241,7 @@
             (a.status !== 'done' && a.status !== 'cancelled' ? '<button class="icon-btn" data-act="done" data-id="' + esc(a.id) + '">تم</button>' : '') +
             (a.status !== 'cancelled' ? '<button class="icon-btn" data-act="cancel" data-id="' + esc(a.id) + '">إلغاء</button>' : '') +
             '<button class="icon-btn" data-act="edit" data-id="' + esc(a.id) + '">تعديل</button>' +
+            waButton(a) +
             '<button class="icon-btn del" data-act="delete" data-id="' + esc(a.id) + '">حذف</button>' +
           '</div></td>' +
         '</tr>';
@@ -248,7 +275,9 @@
       date: today, time: '', notes: '', status: 'confirmed'
     };
 
+    var wa = isEdit ? waLink(data) : '';
     var body = '' +
+      (wa ? '<div style="margin-bottom:.8rem"><a class="btn btn-ghost btn-sm" href="' + wa + '" target="_blank" rel="noopener">إرسال الموعد على واتساب</a></div>' : '') +
       '<div class="form-grid">' +
         '<div class="field"><label>اسم المريض</label><input class="input" id="mName" value="' + esc(data.name) + '" placeholder="الاسم بالكامل"></div>' +
         '<div class="field"><label>رقم الموبايل</label><input class="input" id="mPhone" value="' + esc(data.phone) + '" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
@@ -405,6 +434,7 @@
             (a.status !== 'done' ? '<button class="icon-btn" data-act="done" data-id="' + esc(a.id) + '">حضر</button>' : '') +
             (a.status !== 'noshow' ? '<button class="icon-btn" data-act="noshow" data-id="' + esc(a.id) + '">لم يحضر</button>' : '') +
             '<button class="icon-btn" data-act="edit" data-id="' + esc(a.id) + '">تفاصيل</button>' +
+            waButton(a) +
           '</div></td>' +
         '</tr>';
       }).join('') + '</tbody></table>';
