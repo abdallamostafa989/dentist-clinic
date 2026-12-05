@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
 
-  var KEY = 'clinic_db_v2';
+  var KEY = 'clinic_db_v3';
   var DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -91,11 +91,11 @@
         { id: 'srv_follow', name: 'متابعة', price: 100, duration: 30, desc: 'متابعة بعد الجلسة والاطمئنان على النتيجة.' }
       ],
       appointments: [
-        { id: uid('ap'), code: 'SC-1042', name: 'محمود عبد الرحمن', phone: '01012345678', serviceId: 'srv_check',   date: today,        time: '11:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1043', name: 'سارة إبراهيم',      phone: '01123456789', serviceId: 'srv_check',   date: today,        time: '12:30', duration: 30, notes: 'حساسية في الضرس الشمال', status: 'pending', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1044', name: 'كريم مصطفى',        phone: '01234567891', serviceId: 'srv_check',    date: addDays(today, 1), time: '10:30', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1045', name: 'نور الهدى حسن',     phone: '01555667788', serviceId: 'srv_follow',  date: addDays(today, 1), time: '14:00', duration: 30, notes: '', status: 'pending', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1046', name: 'أحمد فتحي',         phone: '01098765432', serviceId: 'srv_check', date: addDays(today, 2), time: '16:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() }
+        { id: uid('ap'), code: 'SC-1042', name: 'مريض تجريبي ١', phone: '01000000001', serviceId: 'srv_check',   date: today,        time: '11:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1043', name: 'مريض تجريبي ٢',      phone: '01000000002', serviceId: 'srv_check',   date: today,        time: '12:30', duration: 30, notes: 'ملاحظة تجريبية', status: 'pending', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1044', name: 'مريض تجريبي ٣',      phone: '01000000003', serviceId: 'srv_check',    date: addDays(today, 1), time: '10:30', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1045', name: 'مريض تجريبي ٤',     phone: '01000000004', serviceId: 'srv_follow',  date: addDays(today, 1), time: '14:00', duration: 30, notes: '', status: 'pending', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1046', name: 'مريض تجريبي ٥',         phone: '01000000005', serviceId: 'srv_check', date: addDays(today, 2), time: '16:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() }
       ]
     };
   }
