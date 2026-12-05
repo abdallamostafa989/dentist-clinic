@@ -8,7 +8,10 @@
     view: 'dashboard',
     range: 'today',
     status: '',
-    search: ''
+    search: '',
+    regMonth: '',
+    regService: '',
+    regAttend: ''
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -67,6 +70,7 @@
   var TITLES = {
     dashboard: 'لوحة التحكم',
     appointments: 'المواعيد',
+    register: 'سجل الكشف',
     services: 'الخدمات والأسعار',
     hours: 'ساعات العمل',
     settings: 'إعدادات العيادة'
@@ -223,6 +227,7 @@
     if (act === 'confirm') { DB.updateAppointment(id, { status: 'confirmed' }); toast('تم تأكيد الحجز ' + a.code); }
     else if (act === 'done') { DB.updateAppointment(id, { status: 'done' }); toast('تم تسجيل الحضور ' + a.code); }
     else if (act === 'cancel') { DB.updateAppointment(id, { status: 'cancelled' }); toast('تم إلغاء الحجز ' + a.code); }
+    else if (act === 'noshow') { DB.updateAppointment(id, { status: 'noshow' }); toast('تم تسجيل إن المريض مجاش ' + a.code); }
     else if (act === 'delete') {
       confirmModal('حذف الموعد', 'هتحذف موعد ' + a.name + ' نهائيًا من السجل. مش هينفع ترجعه.', function () {
         DB.deleteAppointment(id);
@@ -325,6 +330,110 @@
       closeModal();
       renderAll();
     });
+  }
+
+  /* ---------- سجل الكشف ---------- */
+  function attendanceOf(a) {
+    if (a.status === 'done') return { key: 'came', label: 'حضر', cls: 'done' };
+    if (a.status === 'noshow') return { key: 'missed', label: 'لم يحضر', cls: 'noshow' };
+    if (a.status === 'cancelled') return { key: 'cancelled', label: 'ملغي', cls: 'cancelled' };
+    if (a.date < DB.todayISO()) return { key: 'waiting', label: 'لسه مجاش', cls: 'pending' };
+    return { key: 'waiting', label: 'قادم', cls: 'confirmed' };
+  }
+
+  function currentMonth() {
+    return state.regMonth || DB.todayISO().slice(0, 7);
+  }
+
+  function registerRows() {
+    var month = currentMonth();
+    return DB.appointments().filter(function (a) {
+      if (a.date.slice(0, 7) !== month) return false;
+      if (state.regService && a.serviceId !== state.regService) return false;
+      if (state.regAttend && attendanceOf(a).key !== state.regAttend) return false;
+      return true;
+    });
+  }
+
+  function renderRegister() {
+    var month = currentMonth();
+    var monthInput = $('#regMonth');
+    if (monthInput && monthInput.value !== month) monthInput.value = month;
+
+    var monthAll = DB.appointments().filter(function (a) { return a.date.slice(0, 7) === month; });
+    var serviceFilter = $('#regService');
+    if (serviceFilter) {
+      var used = {};
+      monthAll.forEach(function (a) { used[a.serviceId] = true; });
+      serviceFilter.innerHTML = '<option value="">كل الخدمات</option>' + Object.keys(used).map(function (sid) {
+        return '<option value="' + esc(sid) + '"' + (state.regService === sid ? ' selected' : '') + '>' + esc(serviceName(sid)) + '</option>';
+      }).join('');
+    }
+
+    var rows = registerRows();
+    var came = rows.filter(function (a) { return attendanceOf(a).key === 'came'; }).length;
+    var missed = rows.filter(function (a) { return attendanceOf(a).key === 'missed'; }).length;
+    var checks = rows.filter(function (a) { return serviceName(a.serviceId) === 'كشف'; }).length;
+    var follows = rows.filter(function (a) { return serviceName(a.serviceId) === 'متابعة'; }).length;
+    var patients = {};
+    rows.forEach(function (a) { patients[a.phone] = true; });
+
+    $('#regStats').innerHTML = '' +
+      '<div class="stat-card accent"><div class="label">إجمالي الزيارات</div><div class="value">' + num(rows.length) + ' <small>زيارة</small></div></div>' +
+      '<div class="stat-card"><div class="label">كشف</div><div class="value">' + num(checks) + ' <small>زيارة</small></div></div>' +
+      '<div class="stat-card"><div class="label">متابعة</div><div class="value">' + num(follows) + ' <small>زيارة</small></div></div>' +
+      '<div class="stat-card"><div class="label">حضر / لم يحضر</div><div class="value">' + num(came) + ' <small>منهم ' + num(missed) + ' لم يحضر</small></div></div>' +
+      '<div class="stat-card"><div class="label">عدد المرضى</div><div class="value">' + num(Object.keys(patients).length) + ' <small>مريض</small></div></div>';
+
+    if (!rows.length) {
+      $('#regTable').innerHTML = emptyBox('مفيش زيارات في الشهر ده');
+      return;
+    }
+    $('#regTable').innerHTML =
+      '<table class="data"><thead><tr>' +
+        '<th>المريض</th><th>النوع</th><th>التاريخ</th><th>الوقت</th><th>الحضور</th><th>إجراءات</th>' +
+      '</tr></thead><tbody>' +
+      rows.map(function (a) {
+        var att = attendanceOf(a);
+        return '<tr>' +
+          '<td><div class="cell-name">' + esc(a.name) + '</div><div class="cell-sub" dir="ltr">' + esc(a.phone) + '</div></td>' +
+          '<td>' + esc(serviceName(a.serviceId)) + '</td>' +
+          '<td class="nowrap">' + esc(DB.fmtDateShort(a.date)) + '</td>' +
+          '<td class="nowrap">' + esc(DB.fmtTime(a.time)) + '</td>' +
+          '<td><span class="badge ' + att.cls + '">' + esc(att.label) + '</span></td>' +
+          '<td><div class="actions">' +
+            (a.status !== 'done' ? '<button class="icon-btn" data-act="done" data-id="' + esc(a.id) + '">حضر</button>' : '') +
+            (a.status !== 'noshow' ? '<button class="icon-btn" data-act="noshow" data-id="' + esc(a.id) + '">لم يحضر</button>' : '') +
+            '<button class="icon-btn" data-act="edit" data-id="' + esc(a.id) + '">تفاصيل</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadRegister() {
+    var rows = registerRows();
+    var head = ['الاسم', 'الموبايل', 'النوع', 'التاريخ', 'الوقت', 'الحضور', 'حالة الموعد', 'كود الحجز'];
+    var lines = [head.join(',')];
+    rows.forEach(function (a) {
+      var att = attendanceOf(a);
+      var st = DB.STATUS[a.status] || { label: '' };
+      lines.push([a.name, a.phone, serviceName(a.serviceId), a.date, a.time, att.label, st.label, a.code].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'سجل-الكشف-' + currentMonth() + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
   /* ---------- services ---------- */
@@ -475,6 +584,7 @@
     if (!isLogged()) return;
     if (state.view === 'dashboard') renderDashboard();
     if (state.view === 'appointments') renderAppointments();
+    if (state.view === 'register') renderRegister();
     if (state.view === 'services') renderServices();
     if (state.view === 'hours') renderHours();
     if (state.view === 'settings') renderSettings();
@@ -501,6 +611,16 @@
     });
 
     $('#quickAddBtn').addEventListener('click', function () { appointmentModal(null); });
+    $('#regMonth').addEventListener('change', function () { state.regMonth = this.value; renderRegister(); });
+    $('#regService').addEventListener('change', function () { state.regService = this.value; renderRegister(); });
+    $('#regAttend').addEventListener('change', function () { state.regAttend = this.value; renderRegister(); });
+    $('#regPrintBtn').addEventListener('click', function () { window.print(); });
+    $('#regExportBtn').addEventListener('click', downloadRegister);
+    $('#regTable').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      appointmentAction(b.getAttribute('data-act'), b.getAttribute('data-id'));
+    });
     $('#addServiceBtn').addEventListener('click', function () { serviceModal(null); });
 
     $('#dateSeg').addEventListener('click', function (e) {
