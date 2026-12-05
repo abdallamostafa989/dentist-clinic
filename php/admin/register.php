@@ -195,6 +195,7 @@ admin_header('سجل الكشف', 'register');
                     <?php endif; ?>
                   </form>
                   <a class="icon-btn" href="appointments.php?edit=<?= (int) $a['id'] ?>" style="text-decoration:none;">تفاصيل</a>
+                  <?php $wa = wa_appointment_link($a); if ($wa): ?><a class="icon-btn wa" href="<?= e($wa) ?>" target="_blank" rel="noopener">واتساب</a><?php endif; ?>
                 </div>
               </td>
             </tr>
