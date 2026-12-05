@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/site.php';
 
 $services = all_services(true);
 $hours = hours_all();
-$clinic = setting('clinic_name', 'عيادة سمايل كير');
+$clinic = setting('clinic_name', 'مثال للأسنان');
 $phone = setting('phone', '0100 000 0000');
 $address = setting('address', '١٢ شارع ٩، المعادي، القاهرة');
 $email = setting('email', 'info@smilecare.clinic');
@@ -73,7 +73,7 @@ site_header();
     <div class="section-head">
       <span class="kicker">خدماتنا</span>
       <h2>كل اللي أسنانك محتاجاه في مكان واحد</h2>
-      <p>من الفحص الدوري للتركيبات والزراعة، بخطة علاج واضحة وسعر معروف قبل ما تبدأ.</p>
+      <p>كشف وتشخيص ومتابعة، بخطة علاج واضحة وسعر معروف قبل ما تبدأ.</p>
     </div>
     <div class="services-grid">
       <?php foreach ($services as $i => $srv): ?>
@@ -108,10 +108,10 @@ site_header();
       <h3><?= e(setting('doctor_name', 'د. أحمد سامي')) ?></h3>
       <p class="doctor-role"><?= e(setting('doctor_title', 'أخصائي طب وتجميل الأسنان')) ?></p>
       <div class="doctor-tags">
-        <span class="tag">علاج جذور</span>
-        <span class="tag">تجميل أسنان</span>
-        <span class="tag">زراعة</span>
-        <span class="tag">تقويم</span>
+        <span class="tag">كشف وتشخيص</span>
+        <span class="tag">متابعة</span>
+        <span class="tag">استشارات</span>
+        <span class="tag">عناية بالأسنان</span>
       </div>
     </div>
     <div>
