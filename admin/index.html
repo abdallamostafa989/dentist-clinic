@@ -67,6 +67,7 @@
     <nav class="side-nav" id="sideNav">
       <button data-view="dashboard" class="active"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span> لوحة التحكم</button>
       <button data-view="appointments"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span> المواعيد</button>
+      <button data-view="register"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M9 11h6M9 15h6"/></svg></span> سجل الكشف</button>
       <button data-view="services"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.2 1-4.8 1S4 3 4 6.6c0 3 1.4 4.5 1.7 7.4.3 3 .7 5.5 1.8 5.5s1.2-3.2 1.8-3.2 1 3.2 2 3.2 1.4-2.5 1.7-5.5c.3-2.9 1.7-4.4 1.7-7.4C15.6 3 14 3 12 3z"/></svg></span> الخدمات والأسعار</button>
       <button data-view="hours"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span> ساعات العمل</button>
       <button data-view="settings"><span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.2a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9.2a1.7 1.7 0 0 0 1.6 1h.2a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></svg></span> إعدادات العيادة</button>
@@ -146,6 +147,37 @@
         <div class="panel-body tight">
           <div class="table-wrap" id="appointmentsTable"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- Register -->
+    <section class="view" id="view-register">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>سجل الكشف الشهري</h2>
+          <div class="filters">
+            <div class="field">
+              <input class="input" type="month" id="regMonth">
+            </div>
+            <div class="field">
+              <select class="select" id="regService"><option value="">كل الخدمات</option></select>
+            </div>
+            <div class="field">
+              <select class="select" id="regAttend">
+                <option value="">الكل</option>
+                <option value="came">حضر</option>
+                <option value="missed">لم يحضر</option>
+                <option value="waiting">لسه مجاش</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="regExportBtn">تحميل Excel</button>
+            <button class="btn btn-ghost btn-sm" id="regPrintBtn">طباعة السجل</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="stats" id="regStats"></div>
+        </div>
+        <div class="panel-body tight" id="regTable"></div>
       </div>
     </section>
 
