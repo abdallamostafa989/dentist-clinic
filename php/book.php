@@ -24,7 +24,7 @@ if (!$result) {
 $appointment = find_appointment($result['id']);
 $service = get_service($appointment['service_id']);
 $currency = setting('currency', 'ج.م');
-site_header('تم الحجز | ' . setting('clinic_name', 'عيادة سمايل كير'));
+site_header('تم الحجز | ' . setting('clinic_name', 'مثال للأسنان'));
 ?>
 <section class="section booking" style="min-height:70vh;">
   <div class="container" style="max-width:640px;">
