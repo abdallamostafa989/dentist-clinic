@@ -9,6 +9,7 @@ function admin_header($title, $active)
     $items = [
         'dashboard'    => ['index.php', 'لوحة التحكم', '▦'],
         'appointments' => ['appointments.php', 'المواعيد', '🗓'],
+        'register'     => ['register.php', 'سجل الكشف', '📋'],
         'services'     => ['services.php', 'الخدمات والأسعار', '🦷'],
         'hours'        => ['hours.php', 'ساعات العمل', '🕑'],
         'settings'     => ['settings.php', 'إعدادات العيادة', '⚙'],
