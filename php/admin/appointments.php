@@ -137,6 +137,8 @@ if ($formError) {
 <div class="panel">
   <div class="panel-head">
     <h2><?= $editing ? 'تعديل الموعد ' . e($editing['code']) : 'حجز موعد يدوي' ?></h2>
+    <?php $waEdit = $editing ? wa_appointment_link($editing) : ''; ?>
+    <?php if ($waEdit): ?><a class="btn btn-ghost btn-sm" href="<?= e($waEdit) ?>" target="_blank" rel="noopener">واتساب المريض</a><?php endif; ?>
     <a class="btn btn-ghost btn-sm" href="appointments.php">إغلاق</a>
   </div>
   <div class="panel-body">
@@ -263,6 +265,7 @@ if ($formError) {
                     <?php endif; ?>
                   </form>
                   <a class="icon-btn" href="appointments.php?edit=<?= (int) $a['id'] ?>" style="text-decoration:none;">تعديل</a>
+                  <?php $wa = wa_appointment_link($a); if ($wa): ?><a class="icon-btn wa" href="<?= e($wa) ?>" target="_blank" rel="noopener">واتساب</a><?php endif; ?>
                   <form method="post" action="appointments.php" onsubmit="return confirm('هتحذف الموعد نهائيًا. متأكد؟');">
                     <?= csrf_field() ?>
                     <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
