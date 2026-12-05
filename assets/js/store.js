@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
 
-  var KEY = 'smilecare_db_v1';
+  var KEY = 'clinic_db_v2';
   var DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -63,7 +63,7 @@
     return {
       version: 1,
       settings: {
-        clinicName: 'عيادة سمايل كير',
+        clinicName: 'مثال للأسنان',
         doctorName: 'د. أحمد سامي',
         doctorTitle: 'أخصائي طب وتجميل الأسنان',
         tagline: 'أسنان صحية وابتسامة تفرق',
@@ -82,26 +82,20 @@
         '2': { open: true,  from: '10:00', to: '18:00' },
         '3': { open: true,  from: '10:00', to: '18:00' },
         '4': { open: true,  from: '10:00', to: '18:00' },
-        '5': { open: false, from: '12:00', to: '20:00' },
+        '5': { open: false, from: '10:00', to: '18:00' },
         '6': { open: true,  from: '12:00', to: '20:00' }
       },
       closedDates: [],
       services: [
-        { id: 'srv_check',    name: 'فحص وتشخيص',        price: 150,  duration: 30, desc: 'فحص شامل للفم والأسنان مع خطة علاج واضحة.' },
-        { id: 'srv_clean',    name: 'تنظيف وتلميع',      price: 600,  duration: 45, desc: 'إزالة الجير والتصبغات وتلميع الأسنان.' },
-        { id: 'srv_filling',  name: 'حشو تجميلي',        price: 800,  duration: 45, desc: 'حشو بلون الأسنان لعلاج التسوس في جلسة واحدة.' },
-        { id: 'srv_root',     name: 'علاج عصب',          price: 2500, duration: 60, desc: 'علاج جذور الأسنان بدقة وبدون ألم.' },
-        { id: 'srv_extract',  name: 'خلع أسنان',         price: 700,  duration: 30, desc: 'خلع بسيط أو جراحي مع تعليمات ما بعد الجلسة.' },
-        { id: 'srv_whiten',   name: 'تبييض أسنان',       price: 3000, duration: 60, desc: 'تبييض احترافي في العيادة بجلسة واحدة.' },
-        { id: 'srv_crown',    name: 'تركيبات وتيجان',    price: 3500, duration: 60, desc: 'تركيبات ثابتة بقياسات دقيقة ومظهر طبيعي.' },
-        { id: 'srv_implant',  name: 'استشارة زراعة',     price: 400,  duration: 30, desc: 'تقييم الحالة وخطة زراعة مناسبة.' }
+        { id: 'srv_check',  name: 'كشف',    price: 150, duration: 30, desc: 'فحص وتشخيص شامل للأسنان مع خطة علاج واضحة.' },
+        { id: 'srv_follow', name: 'متابعة', price: 100, duration: 30, desc: 'متابعة بعد الجلسة والاطمئنان على النتيجة.' }
       ],
       appointments: [
-        { id: uid('ap'), code: 'SC-1042', name: 'محمود عبد الرحمن', phone: '01012345678', serviceId: 'srv_clean',   date: today,        time: '11:00', duration: 45, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1042', name: 'محمود عبد الرحمن', phone: '01012345678', serviceId: 'srv_check',   date: today,        time: '11:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
         { id: uid('ap'), code: 'SC-1043', name: 'سارة إبراهيم',      phone: '01123456789', serviceId: 'srv_check',   date: today,        time: '12:30', duration: 30, notes: 'حساسية في الضرس الشمال', status: 'pending', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1044', name: 'كريم مصطفى',        phone: '01234567891', serviceId: 'srv_root',    date: addDays(today, 1), time: '10:30', duration: 60, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1045', name: 'نور الهدى حسن',     phone: '01555667788', serviceId: 'srv_whiten',  date: addDays(today, 1), time: '14:00', duration: 60, notes: '', status: 'pending', createdAt: new Date().toISOString() },
-        { id: uid('ap'), code: 'SC-1046', name: 'أحمد فتحي',         phone: '01098765432', serviceId: 'srv_filling', date: addDays(today, 2), time: '16:00', duration: 45, notes: '', status: 'confirmed', createdAt: new Date().toISOString() }
+        { id: uid('ap'), code: 'SC-1044', name: 'كريم مصطفى',        phone: '01234567891', serviceId: 'srv_check',    date: addDays(today, 1), time: '10:30', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1045', name: 'نور الهدى حسن',     phone: '01555667788', serviceId: 'srv_follow',  date: addDays(today, 1), time: '14:00', duration: 30, notes: '', status: 'pending', createdAt: new Date().toISOString() },
+        { id: uid('ap'), code: 'SC-1046', name: 'أحمد فتحي',         phone: '01098765432', serviceId: 'srv_check', date: addDays(today, 2), time: '16:00', duration: 30, notes: '', status: 'confirmed', createdAt: new Date().toISOString() }
       ]
     };
   }
